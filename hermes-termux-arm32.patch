@@ -1,0 +1,35 @@
+diff --git a/hermes_cli/browser_runtime.py b/hermes_cli/browser_runtime.py
+index 8b59184d..3cefc6b8 100644
+--- a/hermes_cli/browser_runtime.py
++++ b/hermes_cli/browser_runtime.py
+@@ -33,7 +33,10 @@ def _configured_executable() -> str | None:
+ 
+ 
+ def _pm_executable() -> str | None:
+-    installed = pm.installed_package("chromium")
++    try:
++        installed = pm.installed_package("chromium")
++    except RuntimeError:  # arquitectura sin artefactos de PM (p. ej. Termux arm32)
++        return None
+     return str(installed.binary) if installed and installed.binary is not None else None
+ 
+ 
+diff --git a/pm/store.py b/pm/store.py
+index 20c0413c..06b7ecaf 100644
+--- a/pm/store.py
++++ b/pm/store.py
+@@ -175,10 +175,14 @@ def _is_musl_libc() -> bool:
+ 
+ def current_target() -> str:
+     machine = _native_machine()
++    if machine in ("unknown", ""):
++        machine = platform.machine().lower()
+     if machine in ("arm64", "aarch64"):
+         arch = "arm64"
+     elif machine in ("x86_64", "amd64", "x64"):
+         arch = "x64"
++    elif machine.startswith("armv7") or machine.startswith("armv8l") or machine == "arm":
++        arch = "arm"  # Termux 32 bits: sin artefactos de PM publicados, se resuelve como "faltante"
+     else:
+         raise RuntimeError(f"unsupported architecture: {platform.machine()}")
+     if sys.platform.startswith("win"):

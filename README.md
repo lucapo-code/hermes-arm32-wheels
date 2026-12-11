@@ -32,4 +32,4 @@ curl -fsSL https://raw.githubusercontent.com/lucapo-code/hermes-arm32-wheels/mai
 
 Probado en un celular con Termux armv8l (userland 32 bits), Python 3.14.10: las seis ruedas importan
 bien y `hermes -z "..."` responde usando un endpoint compatible con OpenAI (FreeLLMAPI).
-Faltan (no instaladas): `pillow-heif` y `browser-harness`; la TUI y las funciones con navegador no se probaron.
+Incluye `pillow-heif`, `httptools` y `browser-harness`. Hermes usa un parche mínimo (`hermes-termux-arm32.patch`) porque su gestor interno no reconoce arm de 32 bits. Probado: `hermes doctor`, respuesta del modelo y uso de herramientas (terminal). Sin probar: TUI (`--tui`), navegador y gateway.

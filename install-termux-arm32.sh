@@ -23,7 +23,15 @@ pip install --prefer-binary --find-links "$REL" \
   "ruamel.yaml==0.18.16" "snowballstemmer==3.1.1" "starlette==1.9.0" "tomli-w==1.2.0" \
   "truststore==0.10.5" "urllib3>=2.8.0,<3" "uvicorn>=0.31.0,<1" "websockets==15.0.1" "ptyprocess>=0.7.0,<1"
 
+# Parche mínimo para que el gestor interno (pm) no falle en arquitectura arm de 32 bits
+curl -fsSL https://raw.githubusercontent.com/lucapo-code/hermes-arm32-wheels/main/hermes-termux-arm32.patch | git apply || true
 pip install --no-deps -e .
+
+# Extras: pillow-heif, httptools y browser-harness
+pkg install -y libheif ripgrep nodejs
+pip install --prefer-binary --find-links "$REL" pillow-heif "httptools>=0.6.3,<0.9"
+pip install --no-deps browser-harness==0.1.13
+pip install cdp-use==1.4.5 fetch-use==0.4.0
 
 mkdir -p "$HOME/bin"
 printf '#!/data/data/com.termux/files/usr/bin/bash\nexec "$HOME/hermes-venv/bin/hermes" "$@"\n' > "$HOME/bin/hermes"
