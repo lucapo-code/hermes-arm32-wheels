@@ -23,3 +23,13 @@ pip install --find-links https://github.com/lucapo-code/hermes-arm32-wheels/rele
 ```
 
 Para compilarlas: Actions → build-wheels → Run workflow.
+
+## Instalar Hermes Agent completo en Termux 32 bits
+
+```
+curl -fsSL https://raw.githubusercontent.com/lucapo-code/hermes-arm32-wheels/main/install-termux-arm32.sh | bash
+```
+
+Probado en un celular con Termux armv8l (userland 32 bits), Python 3.14.10: las seis ruedas importan
+bien y `hermes -z "..."` responde usando un endpoint compatible con OpenAI (FreeLLMAPI).
+Faltan (no instaladas): `pillow-heif` y `browser-harness`; la TUI y las funciones con navegador no se probaron.
